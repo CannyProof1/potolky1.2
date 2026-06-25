@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить товар - Натяжные потолки{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Добавить новый товар</h4>
+                <a href="{{ url_for('seller_dashboard') }}" class="btn btn-light btn-sm">
+                    <i class="bi bi-arrow-left"></i> Назад
+                </a>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('add_product') }}" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="title" class="form-label">Название товара *</label>
+                                <input type="text" class="form-control" id="title" name="title" required minlength="3" maxlength="100" placeholder="Например: Глянцевый потолок Белый">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="category" class="form-label">Категория *</label>
+                                <select class="form-select" id="category" name="category" required>
+                                    <option value="" disabled selected>Выберите категорию</option>
+                                    <option value="Глянцевые">Глянцевые</option>
+                                    <option value="Матовые">Матовые</option>
+                                    <option value="Сатиновые">Сатиновые</option>
+                                    <option value="Тканевые">Тканевые</option>
+                                    <option value="Фактурные">Фактурные</option>
+                                    <option value="Многоуровневые">Многоуровневые</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="material" class="form-label">Материал *</label>
+                                <select class="form-select" id="material" name="material" required>
+                                    <option value="" disabled selected>Выберите материал</option>
+                                    <option value="ПВХ">ПВХ</option>
+                                    <option value="Ткань">Ткань</option>
+                                    <option value="Стекловолокно">Стекловолокно</option>
+                                    <option value="Полиэстер">Полиэстер</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="price" class="form-label">Цена (руб.) *</label>
+                                <input type="number" class="form-control" id="price" name="price" required min="0" step="0.01" placeholder="0.00">
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="texture" class="form-label">Текстура</label>
+                                <select class="form-select" id="texture" name="texture">
+                                    <option value="">Не указано</option>
+                                    <option value="Гладкая">Гладкая</option>
+                                    <option value="Шероховатая">Шероховатая</option>
+                                    <option value="Тисненая">Тисненая</option>
+                                    <option value="Перламутровая">Перламутровая</option>
+                                    <option value="Сатиновая">Сатиновая</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="color" class="form-label">Цвет</label>
+                                <input type="text" class="form-control" id="color" name="color" placeholder="Например: Белый, Бежевый">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="size" class="form-label">Размеры</label>
+                                <input type="text" class="form-control" id="size" name="size" placeholder="Например: 3x4 м">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="image" class="form-label">Изображение</label>
+                                <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                                <small class="text-muted">Поддерживаются форматы: JPG, PNG, GIF. Макс. 16 МБ</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Описание *</label>
+                        <textarea class="form-control" id="description" name="description" rows="5" required minlength="10"
+                                  placeholder="Подробное описание товара, его характеристики, преимущества..."></textarea>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        После добавления товар будет отправлен на проверку администратору и появится в каталоге после одобрения.
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-plus-circle"></i> Добавить товар
+                        </button>
+                        <a href="{{ url_for('seller_dashboard') }}" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Отмена
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
